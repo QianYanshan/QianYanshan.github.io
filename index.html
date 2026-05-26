@@ -1,519 +1,903 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <title>Yanshan Qian (钱雁汕)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Yanshan Qian's academic homepage — fuzzy decision making, high-dimensional clustering, intelligent optimization." />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Homepage</title>
   <style>
-    /* =========================
-       0) Base
-    ========================= */
-    :root{
-      --bg: #0b1020;
-      --bg2:#0a0f1f;
-      --card: rgba(255,255,255,.08);
-      --card2: rgba(255,255,255,.06);
-      --stroke: rgba(255,255,255,.14);
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.72);
-      --muted2: rgba(255,255,255,.58);
-      --brand1:#7c3aed; /* purple */
-      --brand2:#22c55e; /* green */
-      --brand3:#06b6d4; /* cyan */
-      --shadow: 0 20px 60px rgba(0,0,0,.35);
-      --radius: 18px;
-      --radius2: 24px;
+    :root {
+      --bg: #f5f5f7;
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #1d1d1f;
+      --subtle: #3f4247;
+      --muted: #6b7078;
+      --line: #e5e5ea;
+      --link: #0066cc;
+      --chip: #f2f2f4;
+      --chip-text: #52565c;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.06);
+      --soft-shadow: 0 8px 26px rgba(0, 0, 0, 0.045);
+      --radius: 24px;
     }
 
-    /* Auto light mode */
-    @media (prefers-color-scheme: light){
-      :root{
-        --bg:#f6f7fb;
-        --bg2:#eef1f8;
-        --card: rgba(255,255,255,.75);
-        --card2: rgba(255,255,255,.6);
-        --stroke: rgba(15,23,42,.12);
-        --text: rgba(15,23,42,.92);
-        --muted: rgba(15,23,42,.72);
-        --muted2: rgba(15,23,42,.56);
-        --shadow: 0 18px 50px rgba(15,23,42,.12);
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.58;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 34rem),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 20px 42px;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-name {
+      font-weight: 650;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.12s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--link);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: var(--radius);
+      padding: 34px 36px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .profile-photo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: end;
+      width: fit-content;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-photo {
+      height: 180px;
+      width: auto;
+      display: block;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 42px;
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+      font-weight: 760;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      font-weight: 720;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .identity {
+      font-size: 17px;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+
+    .about-line {
+      max-width: 760px;
+      margin-top: 12px;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    .links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-link,
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .pill-link {
+      padding: 5px 13px;
+      border: 1px solid #d7e6fb;
+      background: rgba(247, 250, 255, 0.9);
+      color: var(--link);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .pill-link:hover,
+    .mini-link:hover {
+      text-decoration: none;
+      background: #edf5ff;
+      border-color: #bfd8f7;
+      transform: translateY(-1px);
+    }
+
+    .mini-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 7px;
+    }
+
+    .mini-link {
+      padding: 4px 10px;
+      border: 1px solid #e1e7f0;
+      background: #fbfcff;
+      color: var(--link);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .item-title {
+      font-weight: 680;
+      font-size: 17px;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.48;
+    }
+
+    .authors {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .me {
+      color: var(--text);
+      font-weight: 720;
+    }
+
+    .highlight {
+      margin: 6px 0 5px;
+      color: #343840;
+      font-size: 14.8px;
+      line-height: 1.5;
+    }
+
+    .highlight-label {
+      color: var(--text);
+      font-weight: 680;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 7px 7px 0 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--chip-text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .publication-card {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f2;
+    }
+
+    .publication-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .publication-cover-wrap {
+      width: 250px;
+      height: 150px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid #e6e8ec;
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+    }
+
+    .publication-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      padding: 8px;
+      background: #fff;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .project-card,
+    .note-card,
+    .info-panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #eceef2;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.032);
+    }
+
+    .project-card {
+      min-height: 178px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-title {
+      font-size: 17px;
+      font-weight: 720;
+      letter-spacing: -0.012em;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .more-block {
+      margin-top: 14px;
+    }
+
+    details {
+      margin-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 14.5px;
+      user-select: none;
+      transition: color 0.12s ease;
+    }
+
+    summary:hover {
+      color: var(--link);
+    }
+
+    details[open] summary {
+      margin-bottom: 10px;
+      color: var(--link);
+    }
+
+    .more-project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .experience-awards-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 11px;
+      align-items: start;
+    }
+
+    .school-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 1px;
+      display: block;
+    }
+
+    .timeline-time {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 2px;
+    }
+
+    .timeline-title {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--text);
+      font-weight: 620;
+    }
+
+    .award-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .award-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #f7f7f9;
+      border: 1px solid #eceef2;
+      color: #343840;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .note-card {
+      min-height: 250px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: 0 0 9px;
+    }
+
+    .post-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .post-list li {
+      position: relative;
+      margin-bottom: 7px;
+      padding-left: 15px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .post-list li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 0.72em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #aeb4bd;
+    }
+
+    .post-list a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.12s ease;
+    }
+
+    .post-list a:hover {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8a8f98;
+      font-size: 13.5px;
+      padding: 8px 0 24px;
+    }
+
+    @media (max-width: 900px) {
+      .project-grid,
+      .more-project-grid,
+      .note-grid,
+      .experience-awards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .note-card,
+      .project-card {
+        min-height: auto;
       }
     }
 
-    *{ box-sizing:border-box; }
-    body{
-      margin:0;
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                   "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: var(--text);
-      background: radial-gradient(1200px 700px at 15% 10%, rgba(124,58,237,.35), transparent 60%),
-                  radial-gradient(900px 600px at 85% 20%, rgba(6,182,212,.30), transparent 60%),
-                  radial-gradient(900px 600px at 30% 90%, rgba(34,197,94,.22), transparent 60%),
-                  linear-gradient(180deg, var(--bg), var(--bg2));
-      min-height:100vh;
-      overflow-x:hidden;
-    }
-    a{ color: inherit; }
-    .wrap{
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 18px 70px;
+    @media (max-width: 820px) {
+      .container {
+        padding: 24px 14px 36px;
+      }
+
+      .top-nav {
+        display: none;
+      }
+
+      .card {
+        padding: 26px 24px;
+        border-radius: 20px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .profile-photo-wrap {
+        justify-self: center;
+        width: fit-content;
+      }
+
+      .profile-photo {
+        height: 155px;
+      }
+
+      .publication-card {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .publication-cover-wrap {
+        width: 100%;
+        height: 210px;
+      }
     }
 
-    /* =========================
-       1) Top hero
-    ========================= */
-    .hero{
-      position: relative;
-      border-radius: var(--radius2);
-      padding: 26px 22px;
-      background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
-      border: 1px solid var(--stroke);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      overflow:hidden;
-    }
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      background: radial-gradient(500px 200px at 20% 30%, rgba(124,58,237,.22), transparent 60%),
-                  radial-gradient(420px 220px at 80% 35%, rgba(6,182,212,.18), transparent 60%),
-                  radial-gradient(520px 240px at 40% 110%, rgba(34,197,94,.14), transparent 70%);
-      filter: blur(8px);
-      pointer-events:none;
-    }
-    .hero-inner{
-      position:relative;
-      display:flex;
-      gap: 18px;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-    }
-    .brand{
-      display:flex;
-      align-items:center;
-      gap: 14px;
-      min-width: 280px;
-    }
-    .avatar{
-      width: 86px;
-      height: 86px;
-      border-radius: 999px;
-      object-fit: cover;
-      border: 2px solid rgba(255,255,255,.22);
-      box-shadow: 0 14px 36px rgba(0,0,0,.28);
-      background: rgba(255,255,255,.08);
-    }
-    .name{
-      display:flex;
-      flex-direction:column;
-      gap: 6px;
-    }
-    .name h1{
-      margin:0;
-      font-size: 26px;
-      letter-spacing: .2px;
-      line-height: 1.15;
-    }
-    .sub{
-      margin:0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height:1.5;
-    }
+    @media (max-width: 560px) {
+      h1 {
+        font-size: 34px;
+      }
 
-    .hero-actions{
-      display:flex;
-      gap: 10px;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:flex-end;
-    }
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      text-decoration:none;
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,.06);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 10px 26px rgba(0,0,0,.20);
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .btn:hover{
-      transform: translateY(-2px);
-      background: rgba(255,255,255,.10);
-      border-color: rgba(255,255,255,.24);
-    }
-    .btn.primary{
-      border: 1px solid rgba(124,58,237,.55);
-      background: linear-gradient(135deg, rgba(124,58,237,.30), rgba(6,182,212,.18));
-    }
+      h2 {
+        font-size: 23px;
+      }
 
-    /* =========================
-       2) Main layout
-    ========================= */
-    .grid{
-      margin-top: 18px;
-      display:grid;
-      grid-template-columns: 360px 1fr;
-      gap: 18px;
-      align-items:start;
-    }
-    @media (max-width: 980px){
-      .grid{ grid-template-columns: 1fr; }
-    }
+      .identity,
+      .about-line {
+        font-size: 15.5px;
+      }
 
-    .card{
-      border-radius: var(--radius);
-      border: 1px solid var(--stroke);
-      background: linear-gradient(180deg, var(--card), var(--card2));
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      overflow:hidden;
-    }
-    .card .hd{
-      padding: 16px 16px 10px;
-      border-bottom: 1px solid rgba(255,255,255,.10);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap: 12px;
-    }
-    .card .hd h2{
-      margin:0;
-      font-size: 15px;
-      letter-spacing:.3px;
-      color: var(--text);
-    }
-    .card .bd{
-      padding: 14px 16px 16px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height:1.75;
-    }
+      .links {
+        gap: 8px;
+      }
 
-    .pills{ display:flex; flex-wrap:wrap; gap: 8px; }
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      font-size: 12px;
-      white-space:nowrap;
-    }
-    .pill b{ font-weight:700; }
+      .pill-link {
+        font-size: 14px;
+        padding: 5px 11px;
+      }
 
-    .list{
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-    }
-    .list li{ margin: 6px 0; }
-
-    .section-title{
-      margin:0;
-      font-size: 20px;
-      color: var(--text);
-    }
-    .lead{
-      margin: 0;
-      color: var(--muted);
-      font-size: 14.5px;
-      line-height:1.85;
-    }
-
-    /* =========================
-       3) Publication cards
-    ========================= */
-    .pubs{
-      display:flex;
-      flex-direction:column;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .pub{
-      border-radius: 16px;
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,.06);
-      padding: 14px 14px 12px;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
-    }
-    .pub:hover{
-      transform: translateY(-2px);
-      background: rgba(255,255,255,.09);
-      border-color: rgba(255,255,255,.22);
-    }
-    .pub-top{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap: 10px;
-      flex-wrap:wrap;
-    }
-    .pub-title{
-      margin:0;
-      font-size: 15px;
-      line-height:1.45;
-      color: var(--text);
-      font-weight: 700;
-      max-width: 860px;
-    }
-    .tag{
-      display:inline-flex;
-      align-items:center;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      border: 1px solid rgba(255,255,255,.16);
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      white-space:nowrap;
-    }
-    .tag.journal{
-      border-color: rgba(34,197,94,.45);
-      background: linear-gradient(135deg, rgba(34,197,94,.22), rgba(34,197,94,.08));
-    }
-    .tag.conference{
-      border-color: rgba(6,182,212,.45);
-      background: linear-gradient(135deg, rgba(6,182,212,.22), rgba(6,182,212,.08));
-    }
-    .tag.top{
-      border-color: rgba(124,58,237,.55);
-      background: linear-gradient(135deg, rgba(124,58,237,.25), rgba(124,58,237,.08));
-    }
-    .pub-auth{
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height:1.6;
-    }
-    .pub-venue{
-      margin: 6px 0 0;
-      color: var(--muted2);
-      font-size: 13px;
-      line-height:1.6;
-    }
-    .pub-links{
-      margin-top: 10px;
-      display:flex;
-      gap: 8px;
-      flex-wrap:wrap;
-    }
-    .chip{
-      display:inline-flex;
-      align-items:center;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,.06);
-      text-decoration:none;
-      font-size: 12.5px;
-      color: var(--text);
-      transition: transform .18s ease, background .18s ease;
-    }
-    .chip:hover{
-      transform: translateY(-1px);
-      background: rgba(255,255,255,.10);
-    }
-
-    /* =========================
-       4) Footer note
-    ========================= */
-    .foot{
-      margin-top: 16px;
-      color: var(--muted2);
-      font-size: 12.5px;
-      line-height:1.7;
+      .publication-cover-wrap {
+        height: 190px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="wrap">
+  <main class="container">
+    <nav class="top-nav">
+      <div class="nav-name">Yanshan Qian</div>
+      <div class="nav-links">
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#notes">Skills</a>
+      </div>
+    </nav>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="brand">
-          <!-- 换成你的头像文件名，比如 avatar.jpg -->
-          <img class="avatar" src="./avatar.jpg" alt="Yanshan Qian avatar" />
-          <div class="name">
-            <h1>Yanshan Qian <span style="font-weight:600; opacity:.85;">(钱雁汕)</span></h1>
-            <p class="sub">
-              Graduate Student · Beijing Information Science and Technology University (BISTU)<br/>
-              High-Dimensional Clustering · Fuzzy MAGDM · Intelligent Optimization
-            </p>
+    <section class="card hero">
+      <div>
+        <h1>Yanshan Qian</h1>
+
+        <p class="identity">
+          School of Computer Science, Beijing Information Science and Technology University;Intelligent Science and Technology major;Master's degree candidate<br>
+          College of Computer Engineering, Jiangsu University of Technology;Data Science and Big Data Technology major;undergraduate
+        </p>
+
+        <p class="about-line">
+          I work on data science, high-dimensional decision-making, clustering algorithms, statistical modeling, and data visualization. My recent research focuses on intelligent optimization and aggregation methods for complex financial decision-making and multi-expert decision analysis.
+        </p>
+
+        <div class="links">
+          <a class="pill-link" href="mailto:18114223065@163.com">Email</a>
+        </div>
+      </div>
+
+      <div class="profile-photo-wrap">
+        <img src="assets/profile.jpg" alt="Profile photo" class="profile-photo">
+      </div>
+    </section>
+
+    <section class="card" id="publications">
+      <h2>Selected Publications</h2>
+
+      <div class="publication-card">
+        <div class="publication-cover-wrap">
+          <img src="assets/pub-1.jpg" alt="Publication cover 1" class="publication-cover">
+        </div>
+        <div>
+          <div class="item-title">
+            Research on Complex Financial Decision Making Driven by Geometric Aggregation and Intelligent Optimization of High-Dimensional Expert Information
+          </div>
+          <div class="authors"><span class="me">Qian, Y.</span>, Qiu, J., Li, C., et al.</div>
+          <div class="highlight">
+            <span class="highlight-label">Highlight:</span>
+            Develops geometric aggregation and intelligent optimization methods for complex financial decision-making with high-dimensional expert information.
+          </div>
+          <div class="muted">Scientific Reports 15, 35709 (2025)</div>
+          <div class="muted">DOI: 10.1038/s41598-025-19573-8</div>
+          <div class="mini-links">
+            <a class="mini-link" href="https://doi.org/10.1038/s41598-025-19573-8" target="_blank">Journal</a>
+          </div>
+          <span class="tag">Financial Decision-Making</span>
+          <span class="tag">High-Dimensional Data</span>
+          <span class="tag">Intelligent Optimization</span>
+        </div>
+      </div>
+
+      <div class="publication-card">
+        <div class="publication-cover-wrap">
+          <img src="assets/pub-2.jpg" alt="Publication cover 2" class="publication-cover">
+        </div>
+        <div>
+          <div class="item-title">
+            Numerical Aggregation and Evaluation of High-Dimensional Multi-Expert Decisions Based on Triangular Intuitionistic Fuzzy Modeling
+          </div>
+          <div class="authors"><span class="me">Qian, Y.</span>, Qiu, J., Tang, J., Li, C., Chen, S.</div>
+          <div class="highlight">
+            <span class="highlight-label">Highlight:</span>
+            Studies numerical aggregation and evaluation methods for high-dimensional multi-expert decisions under triangular intuitionistic fuzzy modeling.
+          </div>
+          <div class="muted">Mathematical and Computational Applications 30, 123 (2025)</div>
+          <div class="muted">DOI: 10.3390/mca30060123</div>
+          <div class="mini-links">
+            <a class="mini-link" href="https://doi.org/10.3390/mca30060123" target="_blank">Journal</a>
+          </div>
+          <span class="tag">Fuzzy Modeling</span>
+          <span class="tag">Multi-Expert Decision</span>
+        </div>
+      </div>
+
+      <div class="publication-card">
+        <div class="publication-cover-wrap">
+          <img src="assets/pub-3.jpg" alt="Publication cover 3" class="publication-cover">
+        </div>
+        <div>
+          <div class="item-title">
+            An Optimization-Based Aggregation Approach with Triangular Intuitionistic Fuzzy Numbers in High-Dimensional Multi-Attribute Decision-Making
+          </div>
+          <div class="authors"><span class="me">Qian, Y.</span>, Qiu, J., Tang, J., Liu, Q., Li, C., Chen, S.</div>
+          <div class="highlight">
+            <span class="highlight-label">Highlight:</span>
+            Proposes an optimization-based aggregation approach for high-dimensional multi-attribute decision-making problems.
+          </div>
+          <div class="muted">Information 16, 1010 (2025)</div>
+          <div class="muted">DOI: 10.3390/info16111010</div>
+          <div class="mini-links">
+            <a class="mini-link" href="https://doi.org/10.3390/info16111010" target="_blank">Journal</a>
+          </div>
+          <span class="tag">Optimization</span>
+          <span class="tag">Decision Analysis</span>
+        </div>
+      </div>
+
+      <div class="publication-card">
+        <div class="publication-cover-wrap">
+          <img src="assets/pub-4.jpg" alt="Publication cover 4" class="publication-cover">
+        </div>
+        <div>
+          <div class="item-title">
+            A Novel High-Dimensional Clustering Algorithm and Its Application in Financial Data Forecasting
+          </div>
+          <div class="authors"><span class="me">Qian, Y.</span>, et al.</div>
+          <div class="highlight">
+            <span class="highlight-label">Highlight:</span>
+            Applies a high-dimensional clustering algorithm to financial data forecasting and analysis.
+          </div>
+          <div class="muted">EI Conference Paper</div>
+		  <div class="muted">Proc. SPIE 13181, Third International Conference on Electronic Information Engineering, Big Data, and Computer Technology (EIBDCT 2024), 131815U (19 Jul 2024);</div>
+          <div class="muted">DOI:10.1117/12.3031308</div>
+		  <div class="mini-links">
+            <a class="mini-link" href="https://doi.org/10.1117/12.3031308" target="_blank">Journal</a>
+          </div>
+          <span class="tag">Clustering Algorithm</span>
+          <span class="tag">Financial Forecasting</span>
+          <span class="tag">Data Mining</span>
+        </div>
+      </div>
+      <div class="publication-card">
+        <div class="publication-cover-wrap">
+          <img src="assets/pub-4.jpg" alt="Publication cover 4" class="publication-cover">
+        </div>
+		
+        <div>
+          <div class="item-title">
+            An Innovative High-Dimensional Clustering Algorithm and its Application to Urban Stratification and Planning
+          </div>
+          <div class="authors"><span class="me">Qian, Y.</span>, et al.</div>
+          <div class="highlight">
+            <span class="highlight-label">Highlight:</span>
+            Applies a high-dimensional clustering algorithm to City data forecasting and analysis.
+          </div>
+          <div class="muted">EI Conference Paper</div>
+		  <div class="muted">Published in: 2024 7th International Conference on Advanced Algorithms and Control Engineering (ICAACE)</div>
+          <div class="muted">DOI:10.1109/ICAACE61206.2024.10548510</div>
+		  <div class="mini-links">
+            <a class="mini-link" href="https://doi.org/10.1109/ICAACE61206.2024.10548510" target="_blank">Journal</a>
+          </div>
+          <span class="tag">Clustering Algorithm</span>
+          <span class="tag">City Forecasting</span>
+          <span class="tag">Data Mining</span>
+        </div>
+      </div>	  
+    </section>
+
+    <section class="card" id="projects">
+      <h2>Projects</h2>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <div>
+            <div class="project-title">一种新型的聚类算法及其在金融领域的运用</div>
+            <div class="project-desc">
+              江苏省大学生创新创业项目，担任项目负责人。项目围绕高维聚类算法及其在市场分析、客户分析、风险评估和金融数据预测中的应用展开。
+            </div>
+          </div>
+          <div class="mini-links">
+            <span class="mini-link">2023.5-2024.4</span>
           </div>
         </div>
 
-        <div class="hero-actions">
-          <!-- 改成你的真实链接 -->
-          <a class="btn primary" href="./cv.pdf" target="_blank" rel="noopener">📄 Download CV</a>
-          <a class="btn" href="mailto:your_email@example.com">✉️ Email</a>
-          <a class="btn" href="https://github.com/your_github" target="_blank" rel="noopener">🐙 GitHub</a>
-          <a class="btn" href="https://scholar.google.com/" target="_blank" rel="noopener">🎓 Scholar</a>
+        <div class="project-card">
+          <div>
+            <div class="project-title">智能睡眠呼吸机系统的研发</div>
+            <div class="project-desc">
+              省部级横向科研项目，项目来源于江苏思缔医疗科技有限公司，参与雾化单元、呼吸机及容器清洁相关方法的研发。
+            </div>
+          </div>
+          <div class="mini-links">
+            <span class="mini-link">2024.1-2024.12</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-title">多维行情解析系统</div>
+            <div class="project-desc">
+              围绕多维行情数据解析与分析的软件成果，已获得软件著作权登记，登记号：2025SR1130608。
+            </div>
+          </div>
+          <div class="mini-links">
+            <span class="mini-link">Software Copyright</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="more-block">
+        <details>
+          <summary>See more research outputs</summary>
+          <div class="more-project-grid">
+            <div class="project-card">
+              <div>
+                <div class="project-title">城市分层与规划方法发明专利</div>
+                <div class="project-desc">
+                  国家知识产权局发明专利：一种基于帕累托最优的高维聚类算法的城市分层与规划方法。
+                </div>
+              </div>
+            </div>
+
+
+
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="experience">
+      <h2>Education & Experience</h2>
+
+      <div class="experience-awards-grid">
+        <div class="info-panel">
+          <h3>Education & Experience</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <img class="school-logo" src="assets/university-logo-1.png" alt="University logo" onerror="this.style.display='none'">
+              <div>
+                <div class="timeline-time">2021.9-2025.6</div>
+                <div class="timeline-title">江苏理工学院，数据科学与大数据技术，本科</div>
+                <div class="timeline-sub">专业排名 1/80，GPA 4.14，平均成绩 91.14。</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <img class="school-logo" src="assets/university-logo-2.png" alt="University logo" onerror="this.style.display='none'">
+              <div>
+                <div class="timeline-time">2025.9-至今</div>
+                <div class="timeline-title">北京信息科技大学，智能科学与技术，研究生</div>
+                <div class="timeline-sub"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Selected Awards</h3>
+          <div class="award-list">
+            <span class="award-chip">2023 国家奖学金</span>
+            <span class="award-chip">2024 江苏省三好学生</span>
+            <span class="award-chip">2024 全国大学生数学竞赛一等奖</span>
+            <span class="award-chip">2023 全国大学生统计建模大赛国家三等奖</span>
+          </div>
+
+          <details>
+            <summary>See more awards</summary>
+            <div class="award-list">
+              <span class="award-chip">2023 “华数杯”数学建模竞赛全国三等奖</span>
+              <span class="award-chip">2023 全国大学生五一数学建模竞赛一等奖</span>
+              <span class="award-chip">2023 数字媒体科技作品及创意竞赛国家三等奖</span>
+              <span class="award-chip">2023 统计建模大赛江苏赛区一等奖</span>
+              <span class="award-chip">2024 江苏省高数竞赛一等奖</span>
+              <span class="award-chip">CET-6</span>
+              <span class="award-chip">计算机视觉架构师（中级）</span>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- MAIN GRID -->
-    <section class="grid">
+    <section class="card" id="notes">
+      <h2>Skills & Certificates</h2>
 
-      <!-- LEFT: profile / quick facts -->
-      <aside class="card">
-        <div class="hd">
-          <h2>Quick Profile</h2>
-        </div>
-        <div class="bd">
-          <div class="pills" style="margin-bottom:12px;">
-            <span class="pill">🔬 <b>Focus</b> MAGDM</span>
-            <span class="pill">🧠 <b>Methods</b> PGSA / NSGA-II</span>
-            <span class="pill">📈 <b>Apps</b> Finance</span>
-            <span class="pill">🏙️ <b>Apps</b> Urban Planning</span>
-          </div>
-
-          <p style="margin:0 0 10px;">
-            I design optimization-driven aggregation models under fuzzy information representations
-            (triangular intuitionistic fuzzy numbers, SVNS, etc.) and develop robust decision frameworks
-            for complex real-world scenarios.
-          </p>
-
-          <div style="height:10px;"></div>
-
-          <div class="pills">
-            <span class="pill">📍 Beijing, China</span>
-            <span class="pill">🗂️ Open to collaboration</span>
-          </div>
-        </div>
-      </aside>
-
-      <!-- RIGHT: main content -->
-      <main class="card">
-        <div class="hd">
-          <h2 class="section-title">About</h2>
-        </div>
-        <div class="bd">
-          <p class="lead">
-            My research interests include <b>high-dimensional clustering</b>, <b>fuzzy multi-attribute group decision making (MAGDM)</b>,
-            and <b>intelligent optimization</b> for complex financial decision making and urban analytics.
-            I focus on improving <b>robustness</b>, <b>discrimination ability</b>, and <b>ranking stability</b> in high-dimensional expert information fusion.
-          </p>
-
-          <div style="height:14px;"></div>
-
-          <h2 class="section-title" style="font-size:18px;">Research Interests</h2>
-          <ul class="list">
-            <li>High-dimensional clustering and forecasting</li>
-            <li>Fuzzy sets: intuitionistic fuzzy numbers, neutrosophic sets, picture fuzzy sets</li>
-            <li>Optimization-based aggregation operators (PGSA, NSGA-II, PSO, etc.)</li>
-            <li>Financial decision support and stock analytics</li>
+      <div class="note-grid">
+        <div class="note-card">
+          <h3>Data Science</h3>
+          <p class="section-note">Data analysis, data mining, data visualization, data cleaning, and data storage.</p>
+          <ul class="post-list">
+            <li>Machine learning and data mining</li>
+            <li>Statistical analysis and scientific computing</li>
+            <li>Visualization reports for decision support</li>
           </ul>
-
-          <div style="height:14px;"></div>
-
-          <h2 class="section-title" style="font-size:18px;">Publications</h2>
-
-          <div class="pubs">
-
-            <article class="pub">
-              <div class="pub-top">
-                <h3 class="pub-title">Research on complex financial decision making driven by geometric aggregation and intelligent optimization of high-dimensional expert information</h3>
-                <span class="tag top">Top Journal</span>
-              </div>
-              <p class="pub-auth"><b>Y Qian</b>, J Qiu, C Li, Y Liu, M Niu, S Chen</p>
-              <p class="pub-venue"><i>Scientific Reports</i> 15(1):35709, 2025</p>
-              <div class="pub-links">
-                <!-- 你有 DOI / PDF / Code 就把 # 改成真实链接 -->
-                <a class="chip" href="#" target="_blank" rel="noopener">🔗 DOI</a>
-                <a class="chip" href="#" target="_blank" rel="noopener">📄 PDF</a>
-                <a class="chip" href="#" target="_blank" rel="noopener">💻 Code</a>
-              </div>
-            </article>
-
-            <article class="pub">
-              <div class="pub-top">
-                <h3 class="pub-title">An Optimization-Based Aggregation Approach with Triangular Intuitionistic Fuzzy Numbers in High-Dimensional Multi-Attribute Decision-Making</h3>
-                <span class="tag journal">Journal</span>
-              </div>
-              <p class="pub-auth"><b>Y Qian</b>, J Qiu, J Tang, Q Liu, C Li, S Chen</p>
-              <p class="pub-venue"><i>Information</i> 16(11):1010, 2025</p>
-              <div class="pub-links">
-                <a class="chip" href="#" target="_blank" rel="noopener">🔗 DOI</a>
-                <a class="chip" href="#" target="_blank" rel="noopener">📄 PDF</a>
-              </div>
-            </article>
-
-            <article class="pub">
-              <div class="pub-top">
-                <h3 class="pub-title">Numerical Aggregation and Evaluation of High-Dimensional Multi-Expert Decisions Based on Triangular Intuitionistic Fuzzy Modeling</h3>
-                <span class="tag journal">Journal</span>
-              </div>
-              <p class="pub-auth"><b>Y Qian</b>, J Qiu, J Tang, C Li, S Chen</p>
-              <p class="pub-venue"><i>Mathematical and Computational Applications</i> 30(6):123, 2025</p>
-              <div class="pub-links">
-                <a class="chip" href="#" target="_blank" rel="noopener">🔗 DOI</a>
-                <a class="chip" href="#" target="_blank" rel="noopener">📄 PDF</a>
-              </div>
-            </article>
-
-            <article class="pub">
-              <div class="pub-top">
-                <h3 class="pub-title">An Innovative High-Dimensional Clustering Algorithm and its Application to Urban Stratification and Planning</h3>
-                <span class="tag conference">Conference</span>
-              </div>
-              <p class="pub-auth">Z Du, <b>Y Qian</b>, C Li, Y Hu, J Qiu</p>
-              <p class="pub-venue">7th International Conference on Advanced Algorithms and Control, 2024</p>
-              <div class="pub-links">
-                <a class="chip" href="#" target="_blank" rel="noopener">📄 PDF</a>
-              </div>
-            </article>
-
-            <article class="pub">
-              <div class="pub-top">
-                <h3 class="pub-title">A novel high-dimensional clustering algorithm and its application in financial data forecasting</h3>
-                <span class="tag conference">Conference</span>
-              </div>
-              <p class="pub-auth"><b>Y Qian</b>, Z Du, C Li, J Qiu</p>
-              <p class="pub-venue">Third International Conference on Electronic Information Engineering, 2024</p>
-              <div class="pub-links">
-                <a class="chip" href="#" target="_blank" rel="noopener">📄 PDF</a>
-              </div>
-            </article>
-
-          </div>
-
-          <p class="foot">
-            Tip: put your PDFs in <code style="opacity:.9;">./papers/</code> and replace the <code>#</code> links above.
-            You can also remove any “DOI/PDF/Code” chips you don’t want to show yet.
-          </p>
-
-          <div style="height:10px;"></div>
-
-          <h2 class="section-title" style="font-size:18px;">Contact</h2>
-          <p class="lead" style="margin-top:6px;">
-            Email: <span style="font-weight:800; color: rgba(255,255,255,.95);">your_email@example.com</span>
-          </p>
         </div>
-      </main>
 
+        <div class="note-card">
+          <h3>Modeling</h3>
+          <p class="section-note">Mathematical modeling, statistical modeling, and high-dimensional decision analysis.</p>
+          <ul class="post-list">
+            <li>High-dimensional clustering algorithms</li>
+            <li>Multi-attribute and multi-expert decision-making</li>
+            <li>Financial data forecasting and evaluation</li>
+          </ul>
+        </div>
+
+        <div class="note-card">
+          <h3>Research Strengths</h3>
+          <p class="section-note">Strong numerical sensitivity and experience turning complex data into interpretable insights.</p>
+          <ul class="post-list">
+            <li>Problem formulation and quantitative analysis</li>
+            <li>Cross-functional communication and collaboration</li>
+            <li>Time management and responsible execution</li>
+          </ul>
+        </div>
+
+        <div class="note-card">
+          <h3>Certificates</h3>
+          <p class="section-note">Professional certifications and language qualification.</p>
+          <ul class="post-list">
+            <li>Computer Vision Architect, Intermediate Level</li>
+            <li>CET-6</li>
+          </ul>
+        </div>
+      </div>
     </section>
-  </div>
+  </main>
+
+  <footer class="footer">
+    © 2026 钱雁汕. Built with GitHub Pages.
+  </footer>
 </body>
 </html>
