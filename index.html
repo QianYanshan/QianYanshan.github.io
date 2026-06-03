@@ -491,6 +491,40 @@
       text-decoration: none;
     }
 
+    .img-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--chip);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.4;
+      overflow: hidden;
+    }
+
+    .img-fallback--logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      padding: 1px;
+      font-size: 10px;
+    }
+
+    .img-fallback--cover {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      background: #fff;
+    }
+
+    .img-fallback--profile {
+      height: 180px;
+      width: 180px;
+      border-radius: 24px;
+    }
+
     .footer {
       text-align: center;
       color: #8a8f98;
@@ -613,7 +647,7 @@
       </div>
 
       <div class="profile-photo-wrap">
-        <img src="assets/profile.jpg" alt="Profile photo" class="profile-photo">
+        <img src="assets/profile.jpg" alt="Profile photo" class="profile-photo" onerror="handleImgError(this)">
       </div>
     </section>
 
@@ -622,7 +656,7 @@
 
       <div class="publication-card">
         <div class="publication-cover-wrap">
-          <img src="assets/pub-1.jpg" alt="Publication cover 1" class="publication-cover">
+          <img src="assets/pub-1.jpg" alt="Publication cover 1" class="publication-cover" onerror="handleImgError(this)">
         </div>
         <div>
           <div class="item-title">
@@ -646,7 +680,7 @@
 
       <div class="publication-card">
         <div class="publication-cover-wrap">
-          <img src="assets/pub-2.jpg" alt="Publication cover 2" class="publication-cover">
+          <img src="assets/pub-2.jpg" alt="Publication cover 2" class="publication-cover" onerror="handleImgError(this)">
         </div>
         <div>
           <div class="item-title">
@@ -669,7 +703,7 @@
 
       <div class="publication-card">
         <div class="publication-cover-wrap">
-          <img src="assets/pub-3.jpg" alt="Publication cover 3" class="publication-cover">
+          <img src="assets/pub-3.jpg" alt="Publication cover 3" class="publication-cover" onerror="handleImgError(this)">
         </div>
         <div>
           <div class="item-title">
@@ -692,7 +726,7 @@
 
       <div class="publication-card">
         <div class="publication-cover-wrap">
-          <img src="assets/pub-4.jpg" alt="Publication cover 4" class="publication-cover">
+          <img src="assets/pub-4.jpg" alt="Publication cover 4" class="publication-cover" onerror="handleImgError(this)">
         </div>
         <div>
           <div class="item-title">
@@ -716,7 +750,7 @@
       </div>
       <div class="publication-card">
         <div class="publication-cover-wrap">
-          <img src="assets/pub-4.jpg" alt="Publication cover 4" class="publication-cover">
+          <img src="assets/pub-4.jpg" alt="Publication cover 4" class="publication-cover" onerror="handleImgError(this)">
         </div>
 		
         <div>
@@ -810,7 +844,7 @@
           <h3>Education & Experience</h3>
           <div class="timeline">
             <div class="timeline-item">
-              <img class="school-logo" src="assets/university-logo-1.png" alt="University logo">
+              <img class="school-logo" src="assets/university-logo-1.png" alt="University logo" onerror="handleImgError(this)">
               <div>
                 <div class="timeline-time">2021.9-2025.6</div>
                 <div class="timeline-title">江苏理工学院，数据科学与大数据技术，本科</div>
@@ -819,7 +853,7 @@
             </div>
 
             <div class="timeline-item">
-              <img class="school-logo" src="assets/university-logo-2.png" alt="University logo">
+              <img class="school-logo" src="assets/university-logo-2.png" alt="University logo" onerror="handleImgError(this)">
               <div>
                 <div class="timeline-time">2025.9-至今</div>
                 <div class="timeline-title">北京信息科技大学，智能科学与技术，研究生</div>
@@ -900,6 +934,29 @@
       </div>
     </section>
   </main>
+
+  <script>
+    function handleImgError(img) {
+      var src = img.getAttribute('src') || 'unknown';
+      console.warn('[Image load error] src="' + src + '" alt="' + (img.alt || '') + '"');
+
+      var fallback = document.createElement('div');
+      fallback.setAttribute('role', 'img');
+      fallback.setAttribute('aria-label', img.alt || 'Image unavailable');
+      fallback.textContent = img.alt || 'Image unavailable';
+      fallback.className = 'img-fallback';
+
+      if (img.classList.contains('school-logo')) {
+        fallback.classList.add('img-fallback--logo');
+      } else if (img.classList.contains('publication-cover')) {
+        fallback.classList.add('img-fallback--cover');
+      } else if (img.classList.contains('profile-photo')) {
+        fallback.classList.add('img-fallback--profile');
+      }
+
+      img.parentNode.replaceChild(fallback, img);
+    }
+  </script>
 
   <footer class="footer">
     © 2026 钱雁汕. Built with GitHub Pages.
