@@ -1,0 +1,19 @@
+{
+  "name": "qianyanshan.github.io",
+  "version": "1.0.0",
+  "description": "A minimal, responsive academic homepage template for GitHub Pages.",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "jest": {
+    "testPathIgnorePatterns": ["/node_modules/", "__tests__/helpers/"]
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "jsdom": "^24.1.3"
+  }
+}
