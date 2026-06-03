@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self';">
   <title>Academic Homepage</title>
   <style>
     :root {
@@ -401,6 +402,10 @@
       display: block;
     }
 
+    .school-logo.load-error {
+      display: none;
+    }
+
     .timeline-time {
       color: var(--muted);
       font-size: 14px;
@@ -631,7 +636,7 @@
           <div class="muted">Scientific Reports 15, 35709 (2025)</div>
           <div class="muted">DOI: 10.1038/s41598-025-19573-8</div>
           <div class="mini-links">
-            <a class="mini-link" href="https://doi.org/10.1038/s41598-025-19573-8" target="_blank">Journal</a>
+            <a class="mini-link" href="https://doi.org/10.1038/s41598-025-19573-8" target="_blank" rel="noopener noreferrer">Journal</a>
           </div>
           <span class="tag">Financial Decision-Making</span>
           <span class="tag">High-Dimensional Data</span>
@@ -655,7 +660,7 @@
           <div class="muted">Mathematical and Computational Applications 30, 123 (2025)</div>
           <div class="muted">DOI: 10.3390/mca30060123</div>
           <div class="mini-links">
-            <a class="mini-link" href="https://doi.org/10.3390/mca30060123" target="_blank">Journal</a>
+            <a class="mini-link" href="https://doi.org/10.3390/mca30060123" target="_blank" rel="noopener noreferrer">Journal</a>
           </div>
           <span class="tag">Fuzzy Modeling</span>
           <span class="tag">Multi-Expert Decision</span>
@@ -678,7 +683,7 @@
           <div class="muted">Information 16, 1010 (2025)</div>
           <div class="muted">DOI: 10.3390/info16111010</div>
           <div class="mini-links">
-            <a class="mini-link" href="https://doi.org/10.3390/info16111010" target="_blank">Journal</a>
+            <a class="mini-link" href="https://doi.org/10.3390/info16111010" target="_blank" rel="noopener noreferrer">Journal</a>
           </div>
           <span class="tag">Optimization</span>
           <span class="tag">Decision Analysis</span>
@@ -702,7 +707,7 @@
 		  <div class="muted">Proc. SPIE 13181, Third International Conference on Electronic Information Engineering, Big Data, and Computer Technology (EIBDCT 2024), 131815U (19 Jul 2024);</div>
           <div class="muted">DOI:10.1117/12.3031308</div>
 		  <div class="mini-links">
-            <a class="mini-link" href="https://doi.org/10.1117/12.3031308" target="_blank">Journal</a>
+            <a class="mini-link" href="https://doi.org/10.1117/12.3031308" target="_blank" rel="noopener noreferrer">Journal</a>
           </div>
           <span class="tag">Clustering Algorithm</span>
           <span class="tag">Financial Forecasting</span>
@@ -727,7 +732,7 @@
 		  <div class="muted">Published in: 2024 7th International Conference on Advanced Algorithms and Control Engineering (ICAACE)</div>
           <div class="muted">DOI:10.1109/ICAACE61206.2024.10548510</div>
 		  <div class="mini-links">
-            <a class="mini-link" href="https://doi.org/10.1109/ICAACE61206.2024.10548510" target="_blank">Journal</a>
+            <a class="mini-link" href="https://doi.org/10.1109/ICAACE61206.2024.10548510" target="_blank" rel="noopener noreferrer">Journal</a>
           </div>
           <span class="tag">Clustering Algorithm</span>
           <span class="tag">City Forecasting</span>
@@ -805,7 +810,7 @@
           <h3>Education & Experience</h3>
           <div class="timeline">
             <div class="timeline-item">
-              <img class="school-logo" src="assets/university-logo-1.png" alt="University logo" onerror="this.style.display='none'">
+              <img class="school-logo" src="assets/university-logo-1.png" alt="University logo">
               <div>
                 <div class="timeline-time">2021.9-2025.6</div>
                 <div class="timeline-title">江苏理工学院，数据科学与大数据技术，本科</div>
@@ -814,7 +819,7 @@
             </div>
 
             <div class="timeline-item">
-              <img class="school-logo" src="assets/university-logo-2.png" alt="University logo" onerror="this.style.display='none'">
+              <img class="school-logo" src="assets/university-logo-2.png" alt="University logo">
               <div>
                 <div class="timeline-time">2025.9-至今</div>
                 <div class="timeline-title">北京信息科技大学，智能科学与技术，研究生</div>
